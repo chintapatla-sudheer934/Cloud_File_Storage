@@ -4,11 +4,20 @@ A beginner-friendly Cloud/File Storage mini project built using Flask and SQLite
 
 ## Features
 - User registration and login
+- <img width="1918" height="904" alt="Screenshot 2026-08-05 212924" src="https://github.com/user-attachments/assets/f90471ef-b3b1-4074-8c90-4aa37ad74370" />
+
 - Password hashing
+-<img width="1898" height="905" alt="Screenshot 2026-08-05 213112" src="https://github.com/user-attachments/assets/2924a88a-3260-4408-93f2-23c3120a6fd0" />
+- <img width="1891" height="900" alt="Screenshot 2026-08-05 213050" src="https://github.com/user-attachments/assets/a1729882-62d5-4c0b-93d9-e669f34def81" />
+
 - Upload files
+- <img width="1884" height="889" alt="Screenshot 2026-08-05 213207" src="https://github.com/user-attachments/assets/07987c16-979f-40cd-a1ab-0836a34a101b" />
+
 - Download files
 - Delete files
 - User-specific dashboard
+- ![Uploading Screenshot 2026-08-05 213241.png…]()
+
 - SQLite database
 - Responsive dark UI
 
