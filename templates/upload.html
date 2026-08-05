@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload | CloudBox</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav><a class="brand" href="{{ url_for('dashboard') }}">CloudBox</a><a href="{{ url_for('dashboard') }}">Dashboard</a></nav>
+{% include "_messages.html" %}
+<main class="auth-page">
+<form class="card form-card upload-card" method="POST" enctype="multipart/form-data">
+    <h1>Upload a file</h1>
+    <p>Maximum file size: 16 MB.</p>
+    <label class="drop-zone" for="file">
+        <span class="upload-icon">☁</span>
+        <strong>Choose a file</strong>
+        <span id="file-name">No file selected</span>
+    </label>
+    <input class="hidden-file" id="file" type="file" name="file" required>
+    <button type="submit">Upload File</button>
+    <a class="back-link" href="{{ url_for('dashboard') }}">← Back to dashboard</a>
+</form>
+</main>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | CloudBox</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+<a class="brand" href="{{ url_for('dashboard') }}">CloudBox</a>
+<div><span class="welcome">Hi, {{ session.get('user_name') }}</span><a class="btn-small" href="{{ url_for('logout') }}">Logout</a></div>
+</nav>
+{% include "_messages.html" %}
+<main class="container">
+<div class="dashboard-head">
+    <div><span class="tag">MY STORAGE</span><h1>File Dashboard</h1><p>Manage all your uploaded files.</p></div>
+    <a class="button" href="{{ url_for('upload') }}">+ Upload File</a>
+</div>
+<div class="stats">
+    <div class="stat"><strong>{{ total_files }}</strong><span>Total files</span></div>
+    <div class="stat"><strong>{{ "%.2f"|format(total_size / 1024 / 1024) }} MB</strong><span>Storage used</span></div>
+</div>
+<div class="card table-card">
+{% if files %}
+<table>
+<thead><tr><th>File</th><th>Size</th><th>Uploaded</th><th>Actions</th></tr></thead>
+<tbody>
+{% for file in files %}
+<tr>
+<td>📄 {{ file.original_name }}</td>
+<td>{{ "%.2f"|format(file.size / 1024) }} KB</td>
+<td>{{ file.uploaded_at.strftime("%d %b %Y, %I:%M %p") if file.uploaded_at else "-" }}</td>
+<td class="table-actions">
+<a class="download" href="{{ url_for('download', file_id=file.id) }}">Download</a>
+<form method="POST" action="{{ url_for('delete_file', file_id=file.id) }}" onsubmit="return confirmDelete()">
+<button class="delete" type="submit">Delete</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<div class="empty"><div>☁</div><h2>No files yet</h2><p>Upload your first file to get started.</p><a class="button" href="{{ url_for('upload') }}">Upload File</a></div>
+{% endif %}
+</div>
+</main>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
